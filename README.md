@@ -15,9 +15,28 @@ Fast, zero-proxy **Apify Actors (MCP Ready)** and **Cloudflare Edge x402 (Base U
 | **SEC EDGAR Filings MCP** | Search SEC EDGAR full-text filings (Form D, 10-K, 10-Q, 8-K, S-1) | [apify.com/omerblau/sec-edgar-filings-mcp](https://apify.com/omerblau/sec-edgar-filings-mcp) |
 | **Podcast & RSS Episodes MCP** | Search Apple Podcasts & parse RSS episode feeds and MP3 audio URLs | [apify.com/omerblau/podcast-rss-episodes-mcp](https://apify.com/omerblau/podcast-rss-episodes-mcp) |
 
-## Live x402 Edge API (Base Mainnet USDC)
-- Catalog: https://x402-agent-data-edge.omerblau.workers.dev/catalog
-- x402 Manifest: https://x402-agent-data-edge.omerblau.workers.dev/.well-known/x402.json
-- Agent Card: https://x402-agent-data-edge.omerblau.workers.dev/.well-known/agent.json
-- LLM Guide: https://x402-agent-data-edge.omerblau.workers.dev/llms.txt
-- Health: https://x402-agent-data-edge.omerblau.workers.dev/health
+## Live x402 Edge API, Hosted MCP Server & RapidAPI Hub
+- **Hosted MCP Server (Streamable HTTP, 14 tools):** `https://x402-agent-data-edge.omerblau.workers.dev/mcp`
+- **RapidAPI Hub (Free + Pro `$4.99/mo`):** https://rapidapi.com/OmerBlau/api/agent-data-edge
+- **OpenAPI 3.1 Spec:** https://x402-agent-data-edge.omerblau.workers.dev/openapi.json
+- **x402 Manifest:** https://x402-agent-data-edge.omerblau.workers.dev/.well-known/x402.json
+- **Agent Card:** https://x402-agent-data-edge.omerblau.workers.dev/.well-known/agent.json
+- **LLM Guide:** https://x402-agent-data-edge.omerblau.workers.dev/llms.txt
+- **Free Sample Route:** https://x402-agent-data-edge.omerblau.workers.dev/sample/hn
+
+### All 13 Paid Edge Endpoints (`x402` Base USDC & RapidAPI)
+| Endpoint | Description | x402 Price |
+|---|---|---|
+| `/v1/jobs` | Live remote & tech jobs (Remotive + Arbeitnow) | `$0.005` |
+| `/v1/markdown` | URL → clean LLM-ready Markdown & metadata reader | `$0.002` |
+| `/v1/domain` | Live DNS (A/AAAA/MX/TXT/NS), SPF/DMARC & RDAP intel | `$0.002` |
+| `/v1/news` | Google News RSS structured articles | `$0.002` |
+| `/v1/appstore` | Apple App Store customer reviews & ratings | `$0.002` |
+| `/v1/seo` | Live webpage SEO metadata & H1 audit | `$0.002` |
+| `/v1/sec` | SEC EDGAR full-text filings (Form D, 10-K, 8-K, S-1) | `$0.002` |
+| `/v1/il-opendata` | Israel `data.gov.il` CKAN dataset search | `$0.005` |
+| `/v1/validate-email` | Email syntax + live Cloudflare DNS MX check | `$0.001` |
+| `/v1/hn` | Hacker News story search (Algolia) | `$0.001` |
+| `/v1/podcasts` | Apple Podcasts directory & RSS feed search | `$0.001` |
+| `/v1/github` | GitHub repository search (stars, forks, license, topics) | `$0.001` |
+| `/v1/arxiv` | arXiv research paper search (abstracts, authors, PDF links) | `$0.001` |
