@@ -1,0 +1,109 @@
+{
+  "name": "Weekly Technical SEO & Sitemap Regression Monitor (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "weekly-trigger-1",
+      "name": "Weekly Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/omerblau~website-seo-sitemap-audit-mcp/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"urls\": [\"https://example.com\"],\n  \"crawlSitemap\": true,\n  \"maxPages\": 50\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "apify-seo-node-2",
+      "name": "Run Sitemap SEO Audit (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const pages = $input.all().map(i => i.json).filter(p => p && p.url);\nconst lowScore = pages.filter(p => typeof p.seoScore === 'number' && p.seoScore < 85);\nif (lowScore.length === 0) {\n  return [{ json: { alert: false, summary: `All ${pages.length} audited URLs scored >= 85.` } }];\n}\nconst lines = lowScore.slice(0, 15).map(p => `- [${p.seoScore}/100] ${p.url} — ${(p.issues || []).slice(0, 2).join('; ')}`);\nreturn [{\n  json: {\n    alert: true,\n    affectedCount: lowScore.length,\n    summary: `*SEO Alert: ${lowScore.length}/${pages.length} pages scored below 85*\\n\\n` + lines.join('\\n')\n  }\n}];"
+      },
+      "id": "filter-regressions-3",
+      "name": "Find Pages Below Score 85",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.alert }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "if-alert-4",
+      "name": "SEO Regressions Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [980, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.summary }) }}"
+      },
+      "id": "send-alert-5",
+      "name": "Send SEO Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1240, 240]
+    }
+  ],
+  "connections": {
+    "Weekly Schedule": {
+      "main": [[{ "node": "Run Sitemap SEO Audit (Apify)", "type": "main", "index": 0 }]]
+    },
+    "Run Sitemap SEO Audit (Apify)": {
+      "main": [[{ "node": "Find Pages Below Score 85", "type": "main", "index": 0 }]]
+    },
+    "Find Pages Below Score 85": {
+      "main": [[{ "node": "SEO Regressions Found?", "type": "main", "index": 0 }]]
+    },
+    "SEO Regressions Found?": {
+      "main": [[{ "node": "Send SEO Alert", "type": "main", "index": 0 }], []]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "meta": {
+    "templateSource": "https://github.com/omerblau/agent-data-actors/tree/master/n8n-templates",
+    "actorUrl": "https://apify.com/omerblau/website-seo-sitemap-audit-mcp"
+  }
+}

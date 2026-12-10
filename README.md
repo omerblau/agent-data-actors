@@ -15,16 +15,21 @@ Fast, zero-proxy **Apify Actors (MCP Ready)** and **Cloudflare Edge x402 (Base U
 | **SEC EDGAR Filings MCP** | Search SEC EDGAR full-text filings (Form D, 10-K, 10-Q, 8-K, S-1) | [apify.com/omerblau/sec-edgar-filings-mcp](https://apify.com/omerblau/sec-edgar-filings-mcp) |
 | **Podcast & RSS Episodes MCP** | Search Apple Podcasts & parse RSS episode feeds and MP3 audio URLs | [apify.com/omerblau/podcast-rss-episodes-mcp](https://apify.com/omerblau/podcast-rss-episodes-mcp) |
 
+## Ready-to-Import n8n Workflow Templates
+Drop-in `.json` workflows for **n8n** (Daily Remote Tech Jobs Digest, Weekly Sitemap SEO Monitor, Daily HN + arXiv AI Digest):
+- Browse & import from [`n8n-templates/`](./n8n-templates/)
+
 ## Live x402 Edge API, Hosted MCP Server & RapidAPI Hub
-- **Hosted MCP Server (Streamable HTTP, 14 tools):** `https://x402-agent-data-edge.omerblau.workers.dev/mcp`
-- **RapidAPI Hub (Free + Pro `$4.99/mo`):** https://rapidapi.com/OmerBlau/api/agent-data-edge
+- **Hosted MCP Server (Streamable HTTP, 18 tools):** `https://x402-agent-data-edge.omerblau.workers.dev/mcp`
+- **RapidAPI Hub (Free + Pro `$4.99/mo`, 17 endpoints):** https://rapidapi.com/OmerBlau/api/agent-data-edge
+- **AllMCPs Directory:** https://allmcps.com/mcp/x402-agent-data-edge-api-cloudflare-worker
 - **OpenAPI 3.1 Spec:** https://x402-agent-data-edge.omerblau.workers.dev/openapi.json
 - **x402 Manifest:** https://x402-agent-data-edge.omerblau.workers.dev/.well-known/x402.json
 - **Agent Card:** https://x402-agent-data-edge.omerblau.workers.dev/.well-known/agent.json
 - **LLM Guide:** https://x402-agent-data-edge.omerblau.workers.dev/llms.txt
 - **Free Sample Route:** https://x402-agent-data-edge.omerblau.workers.dev/sample/hn
 
-### All 13 Paid Edge Endpoints (`x402` Base USDC & RapidAPI)
+### All 17 Paid Edge Endpoints (`x402` Base USDC & RapidAPI)
 | Endpoint | Description | x402 Price |
 |---|---|---|
 | `/v1/jobs` | Live remote & tech jobs (Remotive + Arbeitnow) | `$0.005` |
@@ -40,3 +45,7 @@ Fast, zero-proxy **Apify Actors (MCP Ready)** and **Cloudflare Edge x402 (Base U
 | `/v1/podcasts` | Apple Podcasts directory & RSS feed search | `$0.001` |
 | `/v1/github` | GitHub repository search (stars, forks, license, topics) | `$0.001` |
 | `/v1/arxiv` | arXiv research paper search (abstracts, authors, PDF links) | `$0.001` |
+| `/v1/fx` | Live ECB currency exchange rates (Frankfurter) | `$0.001` |
+| `/v1/crypto` | Live crypto prices (BTC, ETH, SOL & 200+ tokens) | `$0.001` |
+| `/v1/npm` | npm package metadata & weekly download stats | `$0.001` |
+| `/v1/pypi` | PyPI Python package metadata & release info | `$0.001` |

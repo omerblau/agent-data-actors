@@ -1,0 +1,133 @@
+{
+  "name": "Daily AI Research Digest (Hacker News + arXiv via RapidAPI Agent Data Edge)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "daily-trigger-1",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://agent-data-edge.p.rapidapi.com/v1/hn",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "q", "value": "AI agents" },
+            { "name": "limit", "value": "5" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-rapidapi-key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            { "name": "x-rapidapi-host", "value": "agent-data-edge.p.rapidapi.com" }
+          ]
+        }
+      },
+      "id": "hn-fetch-2",
+      "name": "Fetch Hacker News Stories",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 200]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://agent-data-edge.p.rapidapi.com/v1/arxiv",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "q", "value": "LLM agents" },
+            { "name": "limit", "value": "5" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-rapidapi-key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            { "name": "x-rapidapi-host", "value": "agent-data-edge.p.rapidapi.com" }
+          ]
+        }
+      },
+      "id": "arxiv-fetch-3",
+      "name": "Fetch arXiv Papers",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 400]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combinationMode": "mergeByPosition"
+      },
+      "id": "merge-4",
+      "name": "Merge HN + arXiv",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst stories = (data.stories || data.items || []).slice(0, 5);\nconst papers = (data.papers || []).slice(0, 5);\nconst hnLines = stories.map(s => `• ${s.title} (${s.points ?? 0} pts) — ${s.url || s.hnUrl}`);\nconst arxivLines = papers.map(p => `• ${p.title} — ${p.pdfUrl || p.id}`);\nreturn [{\n  json: {\n    text: `*Daily AI Digest*\\n\\n*Hacker News*\\n${hnLines.join('\\n')}\\n\\n*arXiv Papers*\\n${arxivLines.join('\\n')}`\n  }\n}];"
+      },
+      "id": "format-5",
+      "name": "Format Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [980, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}"
+      },
+      "id": "notify-6",
+      "name": "Post to Slack / Discord",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1220, 300]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [[
+        { "node": "Fetch Hacker News Stories", "type": "main", "index": 0 },
+        { "node": "Fetch arXiv Papers", "type": "main", "index": 0 }
+      ]]
+    },
+    "Fetch Hacker News Stories": {
+      "main": [[{ "node": "Merge HN + arXiv", "type": "main", "index": 0 }]]
+    },
+    "Fetch arXiv Papers": {
+      "main": [[{ "node": "Merge HN + arXiv", "type": "main", "index": 1 }]]
+    },
+    "Merge HN + arXiv": {
+      "main": [[{ "node": "Format Digest", "type": "main", "index": 0 }]]
+    },
+    "Format Digest": {
+      "main": [[{ "node": "Post to Slack / Discord", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "meta": {
+    "templateSource": "https://github.com/omerblau/agent-data-actors/tree/master/n8n-templates",
+    "rapidApiUrl": "https://rapidapi.com/OmerBlau/api/agent-data-edge"
+  }
+}
