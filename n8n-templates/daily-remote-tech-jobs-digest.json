@@ -33,7 +33,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"keywords\": [\"typescript\", \"node\", \"backend\", \"ai\"],\n  \"remoteOnly\": true,\n  \"seniority\": [\"senior\", \"staff\"],\n  \"postedWithinHours\": 24,\n  \"maxItems\": 30\n}",
+        "jsonBody": "{\n  \"keywords\": [\"typescript\", \"node\", \"backend\", \"ai\"],\n  \"remoteOnly\": true,\n  \"seniority\": [\"senior\", \"staff\"],\n  \"postedWithinHours\": 24,\n  \"maxResults\": 30\n}",
         "options": {
           "timeout": 120000
         }
