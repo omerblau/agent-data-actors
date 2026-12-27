@@ -27,8 +27,9 @@ Drop-in `.json` workflows for **n8n** (Daily Remote Tech Jobs Digest, Weekly Sit
 - Browse & import from [`n8n-templates/`](./n8n-templates/)
 
 ## Live x402 Edge API, Hosted MCP Server & RapidAPI Hub
-- **Hosted MCP Server (Streamable HTTP, 22 tools):** `https://x402-agent-data-edge.omerblau.workers.dev/mcp`
-- **RapidAPI Hub (Free + Pro `$4.99/mo`, 21 endpoints):** https://rapidapi.com/OmerBlau/api/agent-data-edge
+- **Hosted MCP Server (Streamable HTTP, 26 tools):** `https://x402-agent-data-edge.omerblau.workers.dev/mcp`
+- **Live HTML Catalog:** https://x402-agent-data-edge.omerblau.workers.dev/
+- **RapidAPI Hub (Free + Pro `$4.99/mo`, 25 endpoints):** https://rapidapi.com/OmerBlau/api/agent-data-edge
 - **PayAPI Market (Settlement-Verified Agent Catalog):** https://payapi.market/mcp
 - **x402scan Directory:** https://www.x402scan.com/server/d4c0cd92-9093-4ccb-aad2-5c3b923bd4d4
 - **AllMCPs Directory:** https://allmcps.com/mcp/x402-agent-data-edge-api-cloudflare-worker
@@ -39,7 +40,7 @@ Drop-in `.json` workflows for **n8n** (Daily Remote Tech Jobs Digest, Weekly Sit
 - **LLM Guide:** https://x402-agent-data-edge.omerblau.workers.dev/llms.txt
 - **Free Sample Route:** https://x402-agent-data-edge.omerblau.workers.dev/sample/hn
 
-### All 21 Paid Edge Endpoints (`x402` Base USDC & RapidAPI)
+### All 25 Paid Edge Endpoints (`x402` Base USDC & RapidAPI)
 | Endpoint | Description | x402 Price | PayAPI Market |
 |---|---|---|---|
 | `/v1/company-intel` | Composite company intelligence: website, tech stack, DNS/SPF/DMARC, RDAP, social links & HN mentions | `$0.010` | Pending verification |
@@ -63,3 +64,7 @@ Drop-in `.json` workflows for **n8n** (Daily Remote Tech Jobs Digest, Weekly Sit
 | `/v1/crypto` | Live crypto prices (Coinbase public exchange rates) | `$0.001` | [Verified](https://payapi.market/api/agent-data-edge-v1-crypto) |
 | `/v1/npm` | npm package metadata & weekly download stats | `$0.001` | [Verified](https://payapi.market/api/agent-data-edge-v1-npm) |
 | `/v1/pypi` | PyPI Python package metadata & release info | `$0.001` | [Verified](https://payapi.market/api/agent-data-edge-v1-pypi) |
+| `/v1/dex-token` | Live DEX token pairs, USD price, 24h volume & price changes (DexPaprika/GeckoTerminal) | `$0.005` | Pending verification |
+| `/v1/defi-chains` | Live DeFi Total Value Locked (TVL) & chain market share (DeFiLlama) | `$0.003` | Pending verification |
+| `/v1/wallet-intel` | Multi-chain EVM wallet inspector: ETH/USDC balances, nonce, contract check & gas (Base/ETH/ARB/OP) | `$0.005` | Pending verification |
+| `/v1/crypto-sentiment` | Crypto market regime: Fear & Greed Index (7d), BTC/ETH/SOL prices, top DeFi TVL & news | `$0.003` | Pending verification |
