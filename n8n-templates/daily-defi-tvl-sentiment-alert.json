@@ -1,0 +1,147 @@
+{
+  "name": "Daily DeFi TVL, Crypto Sentiment & EVM Wallet Digest (RapidAPI)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            { "field": "hours", "hoursInterval": 24 }
+          ]
+        }
+      },
+      "id": "daily-trigger-1",
+      "name": "Every 24 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://agent-data-edge.p.rapidapi.com/v1/crypto-sentiment",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "limit", "value": "5" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            { "name": "X-RapidAPI-Host", "value": "agent-data-edge.p.rapidapi.com" }
+          ]
+        }
+      },
+      "id": "sentiment-2",
+      "name": "Fetch Crypto Sentiment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 180]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://agent-data-edge.p.rapidapi.com/v1/defi-chains",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "limit", "value": "10" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            { "name": "X-RapidAPI-Host", "value": "agent-data-edge.p.rapidapi.com" }
+          ]
+        }
+      },
+      "id": "defi-chains-3",
+      "name": "Fetch DeFi Chain TVL",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 320]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://agent-data-edge.p.rapidapi.com/v1/wallet-intel",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "address", "value": "={{ $env.WATCH_WALLET || '0x49d445c472e3af8c149D9d36B16C84b7dB30B70b' }}" },
+            { "name": "chains", "value": "base,ethereum" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            { "name": "X-RapidAPI-Host", "value": "agent-data-edge.p.rapidapi.com" }
+          ]
+        }
+      },
+      "id": "wallet-intel-4",
+      "name": "Check EVM Wallet Balances",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 460]
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 3
+      },
+      "id": "merge-5",
+      "name": "Merge Feeds",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [740, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map(i => i.json);\nconst sent = items.find(i => i.fearAndGreed) || {};\nconst defi = items.find(i => i.totalTvlUsd) || {};\nconst wallet = items.find(i => i.address) || {};\nconst fng = sent.fearAndGreed ? `${sent.fearAndGreed.value}/100 (${sent.fearAndGreed.classification})` : 'N/A';\nconst topChains = (defi.chains || []).slice(0, 5).map(c => `- ${c.name}: $${(c.tvlUsd/1e9).toFixed(2)}B (${c.sharePct}%)`).join('\\n');\nconst text = `*Daily DeFi & Wallet Brief*\\nFear & Greed: *${fng}*\\nWallet USDC (Base+ETH): *$${wallet.totalUsdc ?? 0}*\\n\\n*Top Chains by TVL:*\\n${topChains}`;\nreturn [{ json: { text } }];"
+      },
+      "id": "format-digest-6",
+      "name": "Format Daily Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [980, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}"
+      },
+      "id": "slack-7",
+      "name": "Send to Slack / Discord",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1220, 320]
+    }
+  ],
+  "connections": {
+    "Every 24 Hours": {
+      "main": [[
+        { "node": "Fetch Crypto Sentiment", "type": "main", "index": 0 },
+        { "node": "Fetch DeFi Chain TVL", "type": "main", "index": 0 },
+        { "node": "Check EVM Wallet Balances", "type": "main", "index": 0 }
+      ]]
+    },
+    "Fetch Crypto Sentiment": { "main": [[{ "node": "Merge Feeds", "type": "main", "index": 0 }]] },
+    "Fetch DeFi Chain TVL": { "main": [[{ "node": "Merge Feeds", "type": "main", "index": 1 }]] },
+    "Check EVM Wallet Balances": { "main": [[{ "node": "Merge Feeds", "type": "main", "index": 2 }]] },
+    "Merge Feeds": { "main": [[{ "node": "Format Daily Digest", "type": "main", "index": 0 }]] },
+    "Format Daily Digest": { "main": [[{ "node": "Send to Slack / Discord", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "meta": {
+    "templateSource": "https://github.com/omerblau/agent-data-actors/tree/master/n8n-templates",
+    "rapidApiUrl": "https://rapidapi.com/OmerBlau/api/agent-data-edge"
+  }
+}

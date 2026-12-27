@@ -9,6 +9,8 @@ Copy-paste or import these `.json` workflows directly into **n8n** (`Workflows â
 | **Daily Remote Tech Jobs Digest** | Pulls fresh remote roles from Greenhouse, Lever, Ashby, RemoteOK & Remotive every 24h, filters by seniority & keywords, and posts a clean digest to Slack/Discord | [ATS & Remote Jobs MCP (Apify)](https://apify.com/omerblau/ats-remote-jobs-mcp) | [`daily-remote-tech-jobs-digest.json`](./daily-remote-tech-jobs-digest.json) |
 | **Weekly Technical SEO Monitor** | Audits up to 50 pages from your `sitemap.xml` every week and fires a Slack alert whenever any page drops below an 85/100 SEO score | [Website & Sitemap SEO Auditor MCP (Apify)](https://apify.com/omerblau/website-seo-sitemap-audit-mcp) | [`competitor-technical-seo-monitor.json`](./competitor-technical-seo-monitor.json) |
 | **Daily AI Research Digest (HN + arXiv)** | Fetches top Hacker News AI discussions + newest arXiv LLM papers in parallel and delivers a single daily digest | [Agent Data Edge (RapidAPI / x402)](https://rapidapi.com/OmerBlau/api/agent-data-edge) | [`ai-research-hn-arxiv-digest.json`](./ai-research-hn-arxiv-digest.json) |
+| **B2B Lead Enrichment & Company Intel** | Webhook receives an email, verifies deliverability + mail provider, and enriches corporate leads with full tech stack & HN mentions | [Agent Data Edge (RapidAPI / x402)](https://rapidapi.com/OmerBlau/api/agent-data-edge) | [`b2b-lead-enrichment-company-intel.json`](./b2b-lead-enrichment-company-intel.json) |
+| **Daily DeFi TVL, Sentiment & Wallet Digest** | Pulls Fear & Greed Index, top DeFiLlama chain TVL, and Base/ETH USDC wallet balances every 24h to Slack/Discord | [Agent Data Edge (RapidAPI / x402)](https://rapidapi.com/OmerBlau/api/agent-data-edge) | [`daily-defi-tvl-sentiment-alert.json`](./daily-defi-tvl-sentiment-alert.json) |
 
 ## 60-Second Setup
 
@@ -20,5 +22,5 @@ Copy-paste or import these `.json` workflows directly into **n8n** (`Workflows â
 4. Click **Test workflow**, then toggle **Active**.
 
 ## Using with AI Agents (MCP)
-All 18 tools are also exposed over Streamable HTTP MCP at:
+All 26 tools are also exposed over Streamable HTTP MCP at:
 `https://x402-agent-data-edge.omerblau.workers.dev/mcp`
