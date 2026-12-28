@@ -1,0 +1,105 @@
+{
+  "name": "Base Token Honeypot Safety Gate & Gas Optimizer (RapidAPI)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "token-safety-check",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-1",
+      "name": "Incoming Token Trade Check",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://agent-data-edge.p.rapidapi.com/v1/token-security",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "chain", "value": "={{ $json.body.chain || 'base' }}" },
+            { "name": "address", "value": "={{ $json.body.address || '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913' }}" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            { "name": "X-RapidAPI-Host", "value": "agent-data-edge.p.rapidapi.com" }
+          ]
+        }
+      },
+      "id": "security-2",
+      "name": "Check Token Security (GoPlus)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 220]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://agent-data-edge.p.rapidapi.com/v1/gas-tracker",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "chains", "value": "base,ethereum,arbitrum,optimism,polygon" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            { "name": "X-RapidAPI-Host", "value": "agent-data-edge.p.rapidapi.com" }
+          ]
+        }
+      },
+      "id": "gas-3",
+      "name": "Fetch Multi-Chain Gas Costs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 380]
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 2
+      },
+      "id": "merge-4",
+      "name": "Merge Checks",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map(i => i.json);\nconst sec = items.find(i => i.verdict) || {};\nconst gas = items.find(i => i.cheapestChain) || {};\nconst safeToTrade = sec.verdict === 'SAFE' && !sec.isHoneypot;\nreturn [{ json: {\n  safeToTrade,\n  tokenSymbol: sec.tokenSymbol,\n  chain: sec.chain,\n  address: sec.address,\n  verdict: sec.verdict,\n  riskScore: sec.riskScore,\n  riskFlags: sec.riskFlags || [],\n  buyTaxPct: sec.buyTaxPct,\n  sellTaxPct: sec.sellTaxPct,\n  cheapestChain: gas.cheapestChain,\n  chains: gas.chains || []\n} }];"
+      },
+      "id": "evaluate-5",
+      "name": "Evaluate Trade Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [980, 300]
+    }
+  ],
+  "connections": {
+    "Incoming Token Trade Check": {
+      "main": [[
+        { "node": "Check Token Security (GoPlus)", "type": "main", "index": 0 },
+        { "node": "Fetch Multi-Chain Gas Costs", "type": "main", "index": 0 }
+      ]]
+    },
+    "Check Token Security (GoPlus)": { "main": [[{ "node": "Merge Checks", "type": "main", "index": 0 }]] },
+    "Fetch Multi-Chain Gas Costs": { "main": [[{ "node": "Merge Checks", "type": "main", "index": 1 }]] },
+    "Merge Checks": { "main": [[{ "node": "Evaluate Trade Gate", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "meta": {
+    "templateSource": "https://github.com/omerblau/agent-data-actors/tree/master/n8n-templates",
+    "rapidApiUrl": "https://rapidapi.com/OmerBlau/api/agent-data-edge"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "name": "Company Contact & Intel Enrichment Pipeline (RapidAPI)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "company-contact-enrich",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-1",
+      "name": "Incoming Company Domain",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://agent-data-edge.p.rapidapi.com/v1/contact-finder",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "domain", "value": "={{ $json.body.domain || 'stripe.com' }}" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            { "name": "X-RapidAPI-Host", "value": "agent-data-edge.p.rapidapi.com" }
+          ]
+        }
+      },
+      "id": "contacts-2",
+      "name": "Find Public Contacts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 220]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://agent-data-edge.p.rapidapi.com/v1/company-intel",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "domain", "value": "={{ $json.body.domain || 'stripe.com' }}" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "={{ $env.RAPIDAPI_KEY }}" },
+            { "name": "X-RapidAPI-Host", "value": "agent-data-edge.p.rapidapi.com" }
+          ]
+        }
+      },
+      "id": "intel-3",
+      "name": "Fetch Company Intel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 380]
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 2
+      },
+      "id": "merge-4",
+      "name": "Merge Results",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map(i => i.json);\nconst contacts = items.find(i => Array.isArray(i.roleEmails)) || {};\nconst intel = items.find(i => i.techStack || i.emailSecurity) || {};\nreturn [{ json: {\n  domain: contacts.domain || intel.domain,\n  title: intel.website?.title || '',\n  roleEmails: contacts.roleEmails || [],\n  otherEmails: contacts.otherEmails || [],\n  phones: contacts.phones || [],\n  socials: contacts.socials || [],\n  technologies: intel.techStack?.technologies || [],\n  emailSecurity: intel.emailSecurity || {}\n} }];"
+      },
+      "id": "format-5",
+      "name": "Format Company Profile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [980, 300]
+    }
+  ],
+  "connections": {
+    "Incoming Company Domain": {
+      "main": [[
+        { "node": "Find Public Contacts", "type": "main", "index": 0 },
+        { "node": "Fetch Company Intel", "type": "main", "index": 0 }
+      ]]
+    },
+    "Find Public Contacts": { "main": [[{ "node": "Merge Results", "type": "main", "index": 0 }]] },
+    "Fetch Company Intel": { "main": [[{ "node": "Merge Results", "type": "main", "index": 1 }]] },
+    "Merge Results": { "main": [[{ "node": "Format Company Profile", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "meta": {
+    "templateSource": "https://github.com/omerblau/agent-data-actors/tree/master/n8n-templates",
+    "rapidApiUrl": "https://rapidapi.com/OmerBlau/api/agent-data-edge"
+  }
+}
