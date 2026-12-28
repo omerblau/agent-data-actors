@@ -31,14 +31,14 @@ Drop-in `.json` workflows for **n8n** (Daily Remote Tech Jobs Digest, Weekly Sit
 - Browse & import from [`n8n-templates/`](./n8n-templates/)
 
 ## Live x402 Edge API, Hosted MCP Server & RapidAPI Hub
-- **Hosted MCP Server (Streamable HTTP, 28 tools):** `https://x402-agent-data-edge.omerblau.workers.dev/mcp`
+- **Hosted MCP Server (Streamable HTTP, 32 tools):** `https://x402-agent-data-edge.omerblau.workers.dev/mcp`
 - **MCP Server Card:** https://x402-agent-data-edge.omerblau.workers.dev/.well-known/mcp/server-card.json
 - **Official MCP Registry:** `io.github.omerblau/x402-agent-data-edge`
 - **mcpservers.org Listing:** https://mcpservers.org/servers/omerblau/x402-agent-data-edge
 - **Glama Connector:** https://glama.ai/mcp/connectors/io.github.omerblau/x402-agent-data-edge
-- **402index.io Directory (`27/27` Verified):** https://402index.io
+- **402index.io Directory (`31/31` Verified):** https://402index.io
 - **Live HTML Catalog:** https://x402-agent-data-edge.omerblau.workers.dev/
-- **RapidAPI Hub (Free + Pro `$4.99/mo`, 27 endpoints):** https://rapidapi.com/OmerBlau/api/agent-data-edge
+- **RapidAPI Hub (Free + Pro `$4.99/mo`, 31 endpoints):** https://rapidapi.com/OmerBlau/api/agent-data-edge
 - **PayAPI Market (Settlement-Verified Agent Catalog):** https://payapi.market/mcp
 - **x402scan Directory:** https://www.x402scan.com/server/d4c0cd92-9093-4ccb-aad2-5c3b923bd4d4
 - **AllMCPs Directory:** https://allmcps.com/mcp/x402-agent-data-edge-api-cloudflare-worker
@@ -49,7 +49,7 @@ Drop-in `.json` workflows for **n8n** (Daily Remote Tech Jobs Digest, Weekly Sit
 - **LLM Guide:** https://x402-agent-data-edge.omerblau.workers.dev/llms.txt
 - **Free Sample Route:** https://x402-agent-data-edge.omerblau.workers.dev/sample/hn
 
-### All 27 Paid Edge Endpoints (`x402` Base USDC & RapidAPI)
+### All 31 Paid Edge Endpoints (`x402` Base USDC & RapidAPI)
 | Endpoint | Description | x402 Price | PayAPI Market |
 |---|---|---|---|
 | `/v1/contact-finder` | Company contact finder: crawls `/`, `/contact`, `/about`, `/privacy` for role & team emails, phones & socials | `$0.010` | Pending verification |
@@ -79,3 +79,7 @@ Drop-in `.json` workflows for **n8n** (Daily Remote Tech Jobs Digest, Weekly Sit
 | `/v1/wallet-intel` | Multi-chain EVM wallet inspector: ETH/USDC balances, nonce, contract check & gas (Base/ETH/ARB/OP) | `$0.005` | Pending verification |
 | `/v1/crypto-sentiment` | Crypto market regime: Fear & Greed Index (7d), BTC/ETH/SOL prices, top DeFi TVL & news | `$0.003` | Pending verification |
 | `/v1/x402-check` | Pre-payment x402 endpoint auditor: checks 402 challenge, v1/v2 networks, price, payTo, CORS & Bazaar v2 schema | `$0.002` | Pending verification |
+| `/v1/token-security` | Pre-trade EVM token security & honeypot check (GoPlus): taxes, open-source, proxy, mintable & risk verdict | `$0.005` | Pending verification |
+| `/v1/defi-yields` | Live DeFi yield & stablecoin APY screener (DeFiLlama) filtered by chain, token & min TVL | `$0.005` | Pending verification |
+| `/v1/defi-protocols` | Live DeFi protocols TVL & 1h/1d/7d momentum leaderboard (DeFiLlama) | `$0.005` | Pending verification |
+| `/v1/gas-tracker` | Live multi-chain EVM gas oracle (Base/ETH/ARB/OP/POL) with Gwei & estimated USD swap costs | `$0.002` | Pending verification |
