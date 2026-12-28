@@ -31,14 +31,14 @@ Drop-in `.json` workflows for **n8n** (Daily Remote Tech Jobs Digest, Weekly Sit
 - Browse & import from [`n8n-templates/`](./n8n-templates/)
 
 ## Live x402 Edge API, Hosted MCP Server & RapidAPI Hub
-- **Hosted MCP Server (Streamable HTTP, 26 tools):** `https://x402-agent-data-edge.omerblau.workers.dev/mcp`
+- **Hosted MCP Server (Streamable HTTP, 28 tools):** `https://x402-agent-data-edge.omerblau.workers.dev/mcp`
 - **MCP Server Card:** https://x402-agent-data-edge.omerblau.workers.dev/.well-known/mcp/server-card.json
 - **Official MCP Registry:** `io.github.omerblau/x402-agent-data-edge`
 - **mcpservers.org Listing:** https://mcpservers.org/servers/omerblau/x402-agent-data-edge
 - **Glama Connector:** https://glama.ai/mcp/connectors/io.github.omerblau/x402-agent-data-edge
-- **402index.io Directory (`25/25` Verified):** https://402index.io
+- **402index.io Directory (`27/27` Verified):** https://402index.io
 - **Live HTML Catalog:** https://x402-agent-data-edge.omerblau.workers.dev/
-- **RapidAPI Hub (Free + Pro `$4.99/mo`, 25 endpoints):** https://rapidapi.com/OmerBlau/api/agent-data-edge
+- **RapidAPI Hub (Free + Pro `$4.99/mo`, 27 endpoints):** https://rapidapi.com/OmerBlau/api/agent-data-edge
 - **PayAPI Market (Settlement-Verified Agent Catalog):** https://payapi.market/mcp
 - **x402scan Directory:** https://www.x402scan.com/server/d4c0cd92-9093-4ccb-aad2-5c3b923bd4d4
 - **AllMCPs Directory:** https://allmcps.com/mcp/x402-agent-data-edge-api-cloudflare-worker
@@ -49,9 +49,10 @@ Drop-in `.json` workflows for **n8n** (Daily Remote Tech Jobs Digest, Weekly Sit
 - **LLM Guide:** https://x402-agent-data-edge.omerblau.workers.dev/llms.txt
 - **Free Sample Route:** https://x402-agent-data-edge.omerblau.workers.dev/sample/hn
 
-### All 25 Paid Edge Endpoints (`x402` Base USDC & RapidAPI)
+### All 27 Paid Edge Endpoints (`x402` Base USDC & RapidAPI)
 | Endpoint | Description | x402 Price | PayAPI Market |
 |---|---|---|---|
+| `/v1/contact-finder` | Company contact finder: crawls `/`, `/contact`, `/about`, `/privacy` for role & team emails, phones & socials | `$0.010` | Pending verification |
 | `/v1/company-intel` | Composite company intelligence: website, tech stack, DNS/SPF/DMARC, RDAP, social links & HN mentions | `$0.010` | Pending verification |
 | `/v1/research-brief` | Multi-source research brief: Wikipedia + live news + Hacker News + GitHub + arXiv | `$0.010` | Pending verification |
 | `/v1/lead-enrich` | B2B lead email enrichment: deliverability, mail provider, role/free/disposable flags, SPF/DMARC & company site | `$0.010` | Pending verification |
@@ -77,3 +78,4 @@ Drop-in `.json` workflows for **n8n** (Daily Remote Tech Jobs Digest, Weekly Sit
 | `/v1/defi-chains` | Live DeFi Total Value Locked (TVL) & chain market share (DeFiLlama) | `$0.003` | Pending verification |
 | `/v1/wallet-intel` | Multi-chain EVM wallet inspector: ETH/USDC balances, nonce, contract check & gas (Base/ETH/ARB/OP) | `$0.005` | Pending verification |
 | `/v1/crypto-sentiment` | Crypto market regime: Fear & Greed Index (7d), BTC/ETH/SOL prices, top DeFi TVL & news | `$0.003` | Pending verification |
+| `/v1/x402-check` | Pre-payment x402 endpoint auditor: checks 402 challenge, v1/v2 networks, price, payTo, CORS & Bazaar v2 schema | `$0.002` | Pending verification |
