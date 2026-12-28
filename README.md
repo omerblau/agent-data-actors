@@ -2,6 +2,8 @@
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/omerblau/agent-data-actors)](https://m8ven.ai/mcp/omerblau/agent-data-actors?s=readme)
 [![AllMCPs Verified](https://allmcps.com/api/badge/x402-agent-data-edge-api-cloudflare-worker)](https://allmcps.com/mcp/x402-agent-data-edge-api-cloudflare-worker?verify=d2224164-41d3-48bc-af4e-bcc41381f490)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/omerblau/x402-agent-data-edge)
+[![Agent Data Edge MCP connector](https://glama.ai/mcp/connectors/io.github.omerblau/x402-agent-data-edge/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.omerblau/x402-agent-data-edge)
 
 Fast, zero-proxy **Apify Actors (MCP Ready)**, **Chrome Extensions**, and **Cloudflare Edge x402 (Base USDC)** endpoints built for AI agents, automation pipelines, and developers.
 
@@ -18,16 +20,23 @@ Fast, zero-proxy **Apify Actors (MCP Ready)**, **Chrome Extensions**, and **Clou
 | **SEC EDGAR Filings MCP** | Search SEC EDGAR full-text filings (Form D, 10-K, 10-Q, 8-K, S-1) | [apify.com/omerblau/sec-edgar-filings-mcp](https://apify.com/omerblau/sec-edgar-filings-mcp) |
 | **Podcast & RSS Episodes MCP** | Search Apple Podcasts & parse RSS episode feeds and MP3 audio URLs | [apify.com/omerblau/podcast-rss-episodes-mcp](https://apify.com/omerblau/podcast-rss-episodes-mcp) |
 
-## Free Chrome Extensions (Chrome Web Store)
+## Free Chrome Extensions (Chrome Web Store — All 4 Published)
 - **[SEO & Sitemap X-Ray — Instant Technical Audit](https://chromewebstore.google.com/detail/ifhjeogjdlpplkjnojiiipiffcdmhmif)** — 1-click technical SEO, meta, schema & sitemap audit
 - **[Page2LLM — Copy Page as Markdown & Token Counter](https://chromewebstore.google.com/detail/mldhbbdhaglafgdipciljkcffmamklkj)** — Convert any webpage into clean LLM-ready Markdown with token & cost estimates
+- **[TechStack & AI Readiness X-Ray](https://chromewebstore.google.com/detail/kgdghkdiegiflicompnimigkilppdngk)** — 1-click frameworks, CDN, analytics, `robots.txt`, `sitemap.xml` & `llms.txt` detector
+- **[Email & Domain Trust X-Ray](https://chromewebstore.google.com/detail/dlimkkgnbjegkicaajpcffmlcdklicpp)** — 1-click MX, SPF, DMARC & disposable email deliverability checker via Cloudflare DoH
 
 ## Ready-to-Import n8n Workflow Templates
-Drop-in `.json` workflows for **n8n** (Daily Remote Tech Jobs Digest, Weekly Sitemap SEO Monitor, Daily HN + arXiv AI Digest):
+Drop-in `.json` workflows for **n8n** (Daily Remote Tech Jobs Digest, Weekly Sitemap SEO Monitor, Daily HN + arXiv AI Digest, Automated B2B Lead Enrichment, Daily Base DeFi TVL & Sentiment Alert):
 - Browse & import from [`n8n-templates/`](./n8n-templates/)
 
 ## Live x402 Edge API, Hosted MCP Server & RapidAPI Hub
 - **Hosted MCP Server (Streamable HTTP, 26 tools):** `https://x402-agent-data-edge.omerblau.workers.dev/mcp`
+- **MCP Server Card:** https://x402-agent-data-edge.omerblau.workers.dev/.well-known/mcp/server-card.json
+- **Official MCP Registry:** `io.github.omerblau/x402-agent-data-edge`
+- **mcpservers.org Listing:** https://mcpservers.org/servers/omerblau/x402-agent-data-edge
+- **Glama Connector:** https://glama.ai/mcp/connectors/io.github.omerblau/x402-agent-data-edge
+- **402index.io Directory (`25/25` Verified):** https://402index.io
 - **Live HTML Catalog:** https://x402-agent-data-edge.omerblau.workers.dev/
 - **RapidAPI Hub (Free + Pro `$4.99/mo`, 25 endpoints):** https://rapidapi.com/OmerBlau/api/agent-data-edge
 - **PayAPI Market (Settlement-Verified Agent Catalog):** https://payapi.market/mcp
