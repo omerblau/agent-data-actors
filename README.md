@@ -36,6 +36,7 @@ Drop-in `.json` workflows for **n8n** (Daily Remote Tech Jobs Digest, Weekly Sit
 - **Official MCP Registry:** `io.github.omerblau/x402-agent-data-edge`
 - **mcpservers.org Listing:** https://mcpservers.org/servers/omerblau/x402-agent-data-edge
 - **Glama Connector:** https://glama.ai/mcp/connectors/io.github.omerblau/x402-agent-data-edge
+- **TensorBlock MCP Index:** https://tensorblock.co/mcp/servers/github-omerblau-x402-agent-data-edge-ad82866d
 - **402index.io Directory (`31/31` Verified):** https://402index.io
 - **Live HTML Catalog:** https://x402-agent-data-edge.omerblau.workers.dev/
 - **RapidAPI Hub (Free + Pro `$4.99/mo`, 31 endpoints):** https://rapidapi.com/OmerBlau/api/agent-data-edge
